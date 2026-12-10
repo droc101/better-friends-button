@@ -9,4 +9,4 @@ accessible field net/minecraft/client/gui/screens/PauseScreen friends Lnet/minec
 
 accessible field net/minecraft/client/gui/screens/friends/FriendsOverlayScreen backgroundScreen Lnet/minecraft/client/gui/screens/Screen;
 accessible field net/minecraft/client/gui/screens/friends/FriendsOverlayScreen tabNavigationBar Lnet/minecraft/client/gui/components/tabs/TabNavigationBar;
-accessible field net/minecraft/client/gui/screens/friends/FriendsOverlayScreen layout Lnet/minecraft/client/gui/layouts/LinearLayout;
+accessible field net/minecraft/client/gui/screens/friends/FriendsOverlayScreen contentLayout Lnet/minecraft/client/gui/layouts/LinearLayout;

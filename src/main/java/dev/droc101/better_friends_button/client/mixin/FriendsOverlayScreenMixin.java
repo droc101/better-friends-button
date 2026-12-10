@@ -10,12 +10,16 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FriendsOverlayScreen.class)
-public class FriendsOverlayScreenMixin {
+public abstract class FriendsOverlayScreenMixin {
+
+    @Shadow
+    protected abstract int getTabContentHeight();
 
     @Unique
     Button doneButton;
@@ -61,15 +65,15 @@ public class FriendsOverlayScreenMixin {
     void repositionElements(CallbackInfo ci) {
         FriendsOverlayScreen _this = (FriendsOverlayScreen) (Object) this;
         assert _this.tabNavigationBar != null;
-        assert _this.layout != null;
+        assert _this.contentLayout != null;
 
         settingsButton.setY(_this.tabNavigationBar.getY());
-        settingsButton.setX(_this.layout.getX() + 200);
+        settingsButton.setX(_this.tabNavigationBar.getX() + 200);
         _this.tabNavigationBar.setWidth(200);
 
         doneButton.setWidth(220);
         doneButton.setX(_this.width / 2 - (doneButton.getWidth()) / 2);
-        doneButton.setY(_this.layout.getY() + _this.layout.getHeight() + 8);
+        doneButton.setY(_this.contentLayout.getY() + _this.contentLayout.getHeight() + 8);
     }
 
     @ModifyArg(method = "repositionElements", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/tabs/TabNavigationBar;arrangeElements(I)V"), index = 0)
@@ -77,14 +81,9 @@ public class FriendsOverlayScreenMixin {
         return 200;
     }
 
-    @ModifyVariable(method = "mouseClicked", at = @At("STORE"), name = "panelBottom")
-    int modifyPanelBottom(int panelBottom) {
-        return doneButton.getY() + doneButton.getHeight();
-    }
-
-    @ModifyConstant(method = "repositionElements", constant = @Constant(intValue = 80))
-    int modifyHeight(int original) {
-        return 120;
+    @ModifyConstant(method = "getTabContentHeight", constant = @Constant(intValue = 16))
+    int modifyHeight(int constant) {
+        return constant + 20; // 20 = done button height
     }
 
 }

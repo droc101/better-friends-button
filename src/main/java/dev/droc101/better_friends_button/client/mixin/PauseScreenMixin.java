@@ -34,7 +34,7 @@ import java.net.URI;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
-@Mixin(PauseScreen.class)
+@Mixin(value = PauseScreen.class, priority = 2000)
 public class PauseScreenMixin {
 
     @Shadow

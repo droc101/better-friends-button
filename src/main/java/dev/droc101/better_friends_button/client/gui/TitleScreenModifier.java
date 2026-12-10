@@ -15,6 +15,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.reporting.DraftIconButton;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -59,7 +60,7 @@ public class TitleScreenModifier {
                 if (w instanceof ModMenuButtonWidget) {
                     modsButtonIndex = i;
                     continue;
-                } else if (w instanceof SpriteIconButton) {
+                } else if (w instanceof SpriteIconButton && (!(w instanceof DraftIconButton))) { // quit button is a DraftIconButton for some reason?!?!!?!
                     modsIconIndex = i;
                     continue;
                 }
@@ -114,12 +115,10 @@ public class TitleScreenModifier {
         } else {
             modsIcon = null;
             if (realmsButtonIndex != -1) {
-                AbstractButton realmsButton = (AbstractButton)widgets.get(realmsButtonIndex);
+                AbstractButton realmsButton = (AbstractButton) widgets.get(realmsButtonIndex);
                 fullFriendsButton = new FullFriendsButton(Minecraft.getInstance(), titleScreen.width / 2 - 100, realmsButton.getY() + 24, 200, 20, titleScreen);
             }
         }
-
-
 
         if (fullFriendsButton != null) {
             titleScreen.addRenderableWidget(fullFriendsButton);
@@ -144,7 +143,8 @@ public class TitleScreenModifier {
         List<AbstractWidget> icons = new ArrayList<>();
 
         for (AbstractWidget w : Screens.getWidgets(titleScreen)) {
-            if (w instanceof SpriteIconButton) {
+            // quit button is a DraftIconButton for some reason?!?!!?!
+            if (w instanceof SpriteIconButton && (!(w instanceof DraftIconButton))) {
                 icons.add(w);
             }
         }
@@ -154,7 +154,7 @@ public class TitleScreenModifier {
         int itemWidth = (200 - (spacing * (columns - 1))) / columns;
         int x = titleScreen.width / 2 - 100;
 
-        for (AbstractWidget icon: icons) {
+        for (AbstractWidget icon : icons) {
             icon.setX(x);
             icon.setWidth(itemWidth);
             x += itemWidth + spacing;
@@ -165,7 +165,8 @@ public class TitleScreenModifier {
         List<AbstractWidget> icons = new ArrayList<>();
 
         for (AbstractWidget w : Screens.getWidgets(titleScreen)) {
-            if (w instanceof SpriteIconButton) {
+            // quit button is a DraftIconButton for some reason?!?!!?!
+            if (w instanceof SpriteIconButton && (!(w instanceof DraftIconButton))) {
                 icons.add(w);
             }
         }
@@ -176,7 +177,7 @@ public class TitleScreenModifier {
         int rowWidth = columns * itemWidth + ((columns - 1) * spacing);
         int x = titleScreen.width / 2 - rowWidth / 2;
 
-        for (AbstractWidget icon: icons) {
+        for (AbstractWidget icon : icons) {
             icon.setX(x);
             icon.setWidth(itemWidth);
             x += itemWidth + spacing;

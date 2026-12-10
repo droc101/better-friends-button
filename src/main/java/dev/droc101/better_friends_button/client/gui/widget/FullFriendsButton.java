@@ -4,12 +4,12 @@ import dev.droc101.better_friends_button.client.BetterFriendsButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.friends.FriendsOverlayScreen;
 import net.minecraft.client.gui.screens.options.OnlineOptionsScreen;
 import net.minecraft.client.gui.screens.social.PlayerSocialManager;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -32,12 +32,12 @@ public class FullFriendsButton extends Button.Plain {
             int h,
             Screen parent
     ) {
-        super(x, y, w, h, FRIENDS_BUTTON_TEXT, (_) -> OnlineOptionsScreen.confirmFriendsListEnabled(Minecraft.getInstance(), () -> client.gui.setScreen(new FriendsOverlayScreen(parent)), parent), Button.DEFAULT_NARRATION);
+        super(x, y, w, h, FRIENDS_BUTTON_TEXT, (_) -> OnlineOptionsScreen.confirmFriendsListEnabled(Minecraft.getInstance(), () -> client.gui.setScreen(new FriendsOverlayScreen(client, parent)), parent), Button.DEFAULT_NARRATION);
     }
 
     @Override
-    protected void extractContents(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractContents(graphics, mouseX, mouseY, a);
+    protected void extractContents(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
         if (isActive() && incomingRequestCount > 0) {
             String notificationCount = Integer.toString(incomingRequestCount);
             if (incomingRequestCount > 9) {
@@ -60,7 +60,7 @@ public class FullFriendsButton extends Button.Plain {
             }
 
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, notificationIcon, getX() + getWidth() - buttonWidth, getY(), buttonWidth, 20, getAlpha());
+            graphics.blitSprite(GuiPipeline.TEXTURED, notificationIcon, getX() + getWidth() - buttonWidth, getY(), buttonWidth, 20, getAlpha());
             graphics.text(font, notificationCount, getX() + getWidth() - (buttonWidth / 2 + textWidth / 2), getY() + (20 / 2 - textHeight / 2), ARGB.color(getAlpha(), -1), true);
         }
     }
